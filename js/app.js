@@ -53,3 +53,61 @@ function renderVault() {
         </div>
     `).join('');
 }
+
+// --- New Functionality: 
+
+const modal = document.getElementById('modal');
+const openAddBtn = document.getElementById('open-add-modal');
+const closeModalBtn = document.getElementById('close-modal');
+const saveVaultBtn = document.getElementById('save-vault');
+const genPassBtn = document.getElementById('gen-pass');
+
+// Modal Toggles
+openAddBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+// Password Generator (Uses cryptographically strong random values)
+genPassBtn.addEventListener('click', () => {
+    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
+    let retVal = "";
+    const randomValues = new Uint32Array(16);
+    window.crypto.getRandomValues(randomValues);
+    for (let i = 0; i < 16; i++) {
+        retVal += charset.charAt(randomValues[i] % charset.length);
+    }
+    document.getElementById('site-pass').value = retVal;
+});
+
+// Save Encrypted Entry
+saveVaultBtn.addEventListener('click', async () => {
+    const newItem = {
+        site: document.getElementById('site-name').value,
+        user: document.getElementById('site-user').value,
+        pass: document.getElementById('site-pass').value
+    };
+
+    if (!newItem.site || !newItem.pass) return alert("Fill in Site and Password");
+
+    // Add to local state
+    VAULT_DATA.push(newItem);
+
+    // Encrypt the entire vault
+    const { ciphertext, iv } = await encryptData(VAULT_DATA, VAULT_KEY);
+
+    // Save to LocalStorage (Converting Buffers to Arrays for JSON storage)
+    const storageObj = {
+        ciphertext: Array.from(new Uint8Array(ciphertext)),
+        iv: Array.from(iv)
+    };
+    
+    localStorage.setItem('encrypted_vault', JSON.stringify(storageObj));
+
+    // Refresh UI
+    renderVault();
+    modal.classList.add('hidden');
+    
+    // Clear inputs
+    document.getElementById('site-name').value = '';
+    document.getElementById('site-user').value = '';
+    document.getElementById('site-pass').value = '';
+});
