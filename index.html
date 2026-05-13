@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault | Secure Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
+
+    <!-- Login Overlay -->
+    <div id="login-screen" class="fixed inset-0 flex items-center justify-center bg-zinc-950 z-50">
+        <div class="bg-zinc-900 p-8 rounded-2xl border border-zinc-800 shadow-2xl w-full max-w-md">
+            <h1 class="text-3xl font-bold mb-2 text-center text-indigo-400">CryptoVault</h1>
+            <p class="text-zinc-400 text-sm text-center mb-6">Enter Master Password to Unlock Your Data</p>
+            <input type="password" id="master-password" placeholder="Master Password" 
+                class="w-full bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white">
+            <button id="unlock-btn" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg transition-all">
+                Unlock Vault
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="hidden max-w-5xl mx-auto p-8">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h2 class="text-2xl font-bold">Secure Vault</h2>
+                <p class="text-zinc-400 text-sm">Locally encrypted credentials</p>
+            </div>
+            <button id="open-add-modal" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2 rounded-full font-bold transition-all">
+                + Add New
+            </button>
+        </header>
+
+        <div id="vault-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards will be injected here -->
+        </div>
+    </div>
+
+    <!-- Add Password Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-xl w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4 text-indigo-400">Add Credential</h3>
+            <input type="text" id="site-name" placeholder="Website Name" class="w-full bg-zinc-800 p-3 rounded mb-3 border border-zinc-700">
+            <input type="text" id="site-user" placeholder="Username" class="w-full bg-zinc-800 p-3 rounded mb-3 border border-zinc-700">
+            <div class="flex gap-2 mb-4">
+                <input type="text" id="site-pass" placeholder="Password" class="flex-1 bg-zinc-800 p-3 rounded border border-zinc-700">
+                <button id="gen-pass" class="bg-zinc-700 px-4 rounded text-xs hover:bg-zinc-600">Gen</button>
+            </div>
+            <div class="flex gap-3">
+                <button id="save-vault" class="flex-1 bg-indigo-600 py-3 rounded font-bold">Save Encrypted</button>
+                <button id="close-modal" class="flex-1 bg-zinc-800 py-3 rounded">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
